@@ -1,0 +1,52 @@
+site_name: Maths Pages
+site_url: https://xavierdpt.github.io/mathspages/
+repo_url: https://github.com/xavierdpt/mathspages
+
+# No `nav` here: the menu is built from the files and folders in docs/.
+
+# Built with Zensical, which reads the mkdocs.yml format.
+theme:
+  name: material
+  features:
+    - navigation.top
+    - content.code.copy
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: indigo
+      toggle:
+        icon: material/weather-night
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: indigo
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to light mode
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - footnotes
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.highlight
+  - pymdownx.superfences
+  # Protects $...$ and $$...$$ from Markdown and hands them to MathJax.
+  - pymdownx.arithmatex:
+      generic: true
+
+extra_css:
+  - stylesheets/extra.css
+
+extra_javascript:
+  - javascripts/mathjax.js
+  - https://cdn.jsdelivr.net/npm/mathjax@4.1.3/tex-chtml.js
+
+validation:
+  links:
+    anchors: warn
+    absolute_links: warn
+    unrecognized_links: warn

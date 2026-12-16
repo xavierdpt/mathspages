@@ -1,0 +1,5 @@
+/* Equation references: use the theme's link colour so they stay readable in dark mode. */
+mjx-container a,
+mjx-container a * {
+  color: var(--md-typeset-a-color) !important;
+}
