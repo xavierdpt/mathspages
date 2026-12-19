@@ -13,6 +13,8 @@ Facts that the other pages use without proving them. Each page starts with what 
 - [Derivatives](foundations/derivatives.md): general rules, derivatives of $\tan$ and $\sec$.
 - [Antiderivatives](foundations/antiderivatives.md): the constant, power rule, substitution.
 - [Linear differential equations](foundations/differential-equations.md): existence and uniqueness.
+- [Fixed points of increasing maps](foundations/order.md): Knaster–Tarski on $[0, 1]$.
+- [Probability](foundations/probability.md): mean and variance of a count, Chebyshev's inequality.
 
 ## Differential equations
 
@@ -22,3 +24,7 @@ Facts that the other pages use without proving them. Each page starts with what 
 
 - [The integral of $\tan^5 x \sec^3 x$](tan5-sec3.md): a worked example where every identity used is stated and proved, with the general method for $\int \tan^m x \sec^n x \, dx$.
 - [The integral of $\dfrac{\cos 2x}{\sin x + \cos x}$](cos2x-over-sin-plus-cos.md): a worked example where the whole difficulty is choosing the right form of $\cos 2x$, with every identity stated and proved.
+
+## Economics
+
+- [Is homelessness mathematically necessary?](economics/homelessness.md): small models of unemployment, public goods, landlords, vacancy and insurance, and what each one forces, with every theorem also proved in Lean.

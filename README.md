@@ -37,6 +37,11 @@ Headings in foundation pages carry an explicit id, such as
 change of wording. When a new page needs a fact that is not there yet, add it
 to the right foundation page (or create one) rather than proving it inline.
 
+## Lean proofs
+
+Some pages have their theorems proved in [Lean 4](https://lean-lang.org/) with
+Mathlib, in [`lean/`](lean/). See [lean/README.md](lean/README.md).
+
 ## Previewing locally
 
 ```sh
