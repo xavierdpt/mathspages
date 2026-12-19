@@ -44,3 +44,17 @@ The map need not be continuous: it may jump.
     By induction on $k$. It holds for $k = 0$. If $x_k \ge x^*$, then $x_{k+1} = F(x_k) \ge F(x^*) = x^*$ because $F$ is increasing. The second statement is the same with the inequalities reversed. $\blacksquare$
 
 In particular, starting at or above the greatest fixed point, the sequence never goes below it; starting at or below the least one, it never goes above it.
+
+## Comparing the fixed points of two maps {#compare}
+
+!!! abstract "Theorem"
+
+    Let $F, G : [0, 1] \to [0, 1]$ be increasing, with $F(x) \le G(x)$ for every $x$. Then the least fixed point of $F$ is at most the least fixed point of $G$, and the greatest fixed point of $F$ is at most the greatest fixed point of $G$.
+
+??? note "Proof"
+
+    By the proof of the [Knaster–Tarski theorem](#knaster-tarski), the least fixed point of $F$ is $\inf P_F$, where $P_F = \{x : F(x) \le x\}$, and likewise for $G$. If $G(x) \le x$, then $F(x) \le G(x) \le x$: so $P_G \subseteq P_F$. Then $\inf P_F$ is a lower bound of $P_G$, so $\inf P_F \le \inf P_G$.
+
+    The greatest fixed point of $F$ is $\sup Q_F$, where $Q_F = \{x : x \le F(x)\}$. If $x \le F(x)$, then $x \le G(x)$: so $Q_F \subseteq Q_G$. Then $\sup Q_G$ is an upper bound of $Q_F$, so $\sup Q_F \le \sup Q_G$. $\blacksquare$
+
+So lowering an increasing map lowers both its least and its greatest fixed point.

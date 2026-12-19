@@ -5,9 +5,14 @@ public import Mathlib
 /-!
 # Who receives a housing benefit?
 
-Tenants receive an aid `s` per unit of housing, so they pay `p - s` when the
-rent is `p`. Demand is linear in what they pay, `a - b * (p - s)`, and supply
-is linear in the rent, `c + e * p`, with `b > 0` and `e ≥ 0`.
+Tenants receive an aid `a` per dwelling, so they pay `R - a` when the rent is `R`.
+Demand is linear in what they pay, `κ₁ - δ * (R - a)`, and supply is linear in the rent,
+`κ₂ + η * R`, with `δ > 0` and `η ≥ 0`. The coefficient `η` measures how fast new
+dwellings appear when rents rise.
+
+An unemployed tenant receives a benefit `β` and needs `c` for everything except
+housing, so they can pay their rent when `β + a ≥ c + R`. We compute how the aid
+changes the gap `c + R - β - a`.
 -/
 
 @[expose] public section
@@ -15,40 +20,55 @@ is linear in the rent, `c + e * p`, with `b > 0` and `e ≥ 0`.
 namespace Homelessness
 
 /-- The rent at which demand equals supply. -/
-noncomputable def eqRent (a b c e s : ℝ) : ℝ := (a - c + b * s) / (b + e)
+noncomputable def eqRent (κ₁ δ κ₂ η a : ℝ) : ℝ := (κ₁ - κ₂ + δ * a) / (δ + η)
 
-variable {a b c e s p : ℝ}
+variable {κ₁ δ κ₂ η a R : ℝ}
 
-theorem eqRent_clears (hbe : 0 < b + e) :
-    a - b * (eqRent a b c e s - s) = c + e * eqRent a b c e s := by
+theorem eqRent_clears (hδη : 0 < δ + η) :
+    κ₁ - δ * (eqRent κ₁ δ κ₂ η a - a) = κ₂ + η * eqRent κ₁ δ κ₂ η a := by
   unfold eqRent
   field_simp
   ring
 
-theorem eqRent_unique (hbe : 0 < b + e) (h : a - b * (p - s) = c + e * p) :
-    p = eqRent a b c e s := by
+theorem eqRent_unique (hδη : 0 < δ + η) (h : κ₁ - δ * (R - a) = κ₂ + η * R) :
+    R = eqRent κ₁ δ κ₂ η a := by
   unfold eqRent
-  rw [eq_div_iff hbe.ne']
+  rw [eq_div_iff hδη.ne']
   linarith
 
-/-- The aid raises the rent by `b / (b + e)` times the aid: this share goes
+/-- The aid raises the rent by `δ / (δ + η)` times the aid: this share goes
 to the owners. -/
-theorem rent_rise (hbe : 0 < b + e) :
-    eqRent a b c e s - eqRent a b c e 0 = b / (b + e) * s := by
+theorem rent_rise (hδη : 0 < δ + η) :
+    eqRent κ₁ δ κ₂ η a - eqRent κ₁ δ κ₂ η 0 = δ / (δ + η) * a := by
   unfold eqRent
   field_simp
   ring
 
 /-- The owners' share is between `0` and `1`. -/
-theorem owners_share_mem (hb : 0 < b) (he : 0 ≤ e) :
-    0 < b / (b + e) ∧ b / (b + e) ≤ 1 :=
+theorem owners_share_mem (hδ : 0 < δ) (hη : 0 ≤ η) :
+    0 < δ / (δ + η) ∧ δ / (δ + η) ≤ 1 :=
   ⟨by positivity, (div_le_one (by linarith)).mpr (by linarith)⟩
 
-/-- If the number of units cannot change (`e = 0`), the rent rises by the
+/-- If the number of dwellings cannot change (`η = 0`), the rent rises by the
 whole aid: tenants pay exactly what they paid before. -/
-theorem rent_rise_fixed_supply (hb : 0 < b) :
-    eqRent a b c 0 s - eqRent a b c 0 0 = s := by
-  rw [rent_rise (by linarith), add_zero, div_self hb.ne', one_mul]
+theorem rent_rise_fixed_supply (hδ : 0 < δ) :
+    eqRent κ₁ δ κ₂ 0 a - eqRent κ₁ δ κ₂ 0 0 = a := by
+  rw [rent_rise (by linarith), add_zero, div_self hδ.ne', one_mul]
+
+/-- The aid narrows the gap between what an unemployed tenant needs and what they have,
+`c + R - β - a`, by only `η / (δ + η)` times the aid. -/
+theorem gap_with_aid (hδη : 0 < δ + η) (β c : ℝ) :
+    c + eqRent κ₁ δ κ₂ η a - β - a = (c + eqRent κ₁ δ κ₂ η 0 - β) - η / (δ + η) * a := by
+  have h := rent_rise (κ₁ := κ₁) (κ₂ := κ₂) (a := a) hδη
+  have : η / (δ + η) = 1 - δ / (δ + η) := by field_simp; ring
+  rw [this]
+  linarith
+
+/-- If the number of dwellings cannot change, the aid does not narrow the gap at all. -/
+theorem gap_fixed_supply (hδ : 0 < δ) (β c : ℝ) :
+    c + eqRent κ₁ δ κ₂ 0 a - β - a = c + eqRent κ₁ δ κ₂ 0 0 - β := by
+  have := rent_rise_fixed_supply (κ₁ := κ₁) (κ₂ := κ₂) (a := a) hδ
+  linarith
 
 end Homelessness
 

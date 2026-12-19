@@ -27,4 +27,4 @@ Facts that the other pages use without proving them. Each page starts with what 
 
 ## Economics
 
-- [Is homelessness mathematically necessary?](economics/homelessness.md): small models of unemployment, public goods, landlords, vacancy and insurance, and what each one forces, with every theorem also proved in Lean.
+- [Is homelessness mathematically necessary?](economics/homelessness.md): one model of an economy, where unemployment, rents, evictions, landlords, empty dwellings, housing aid, insurance, deaths and taxes are parameters of a single formula, and what it forces, with every theorem also proved in Lean.

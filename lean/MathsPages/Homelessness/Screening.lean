@@ -66,6 +66,55 @@ gets `R` whatever the tenant's risk (the loss on default becomes `-R`). -/
 theorem rentGain_guaranteed (R d : ℝ) : rentGain R (-R) d = R := by
   unfold rentGain; ring
 
+/-! ## Why lowering rents does not help
+
+What an unemployed household can pay after subsistence is `β + a - c`: its benefit and
+housing aid, minus the cost `c` of everything except housing. No owner rents below the
+value `V - t` of keeping the unit empty. -/
+
+/-- **No rent clears the market for the poorest.** If what an unemployed household can pay
+is less than what an empty unit is worth to its owner, then at every rent that owners
+accept, the unemployed cannot pay. -/
+theorem no_rent_clears {β a c V t R : ℝ} (hgap : β + a - c < V - t) (hR : V - t ≤ R) :
+    β + a < c + R := by
+  linarith
+
+/-- A vacancy tax at least `V - (β + a - c)` makes a rent the unemployed can pay acceptable
+to owners. -/
+theorem affordable_with_tax {β a c V t : ℝ} (ht : V - (β + a - c) ≤ t) :
+    ∃ R, V - t ≤ R ∧ c + R ≤ β + a :=
+  ⟨β + a - c, by linarith, by linarith⟩
+
+/-! ## Faster evictions, smaller losses
+
+When an eviction takes `1 / e` on average and the tenant pays nothing meanwhile, the
+owner loses the rent for that time on top of fixed costs `L₀` (procedure, repairs). -/
+
+/-- Loss on a default when evictions happen at rate `e`. -/
+noncomputable def evictionLoss (L₀ R e : ℝ) : ℝ := L₀ + R / e
+
+/-- When renting at a loss `L₀` would leave a margin over `θ`, owners accept an applicant of
+risk `d` if and only if evictions are fast enough: `e` must be at least
+`d R / (R - d (R + L₀) - θ)`. -/
+theorem accepts_iff_fast {R L₀ θ d e : ℝ} (he : 0 < e)
+    (hmargin : θ < R - d * (R + L₀)) :
+    Accepts R (evictionLoss L₀ R e) θ d ↔ d * R / (R - d * (R + L₀) - θ) ≤ e := by
+  unfold Accepts rentGain evictionLoss
+  have hM : 0 < R - d * (R + L₀) - θ := by linarith
+  rw [div_le_iff₀ hM]
+  have key : R * (1 - d) - d * (L₀ + R / e) = R - d * (R + L₀) - d * R / e := by
+    field_simp; ring
+  rw [key]
+  constructor
+  · intro h
+    have : d * R / e ≤ R - d * (R + L₀) - θ := by linarith
+    rw [div_le_iff₀ he] at this
+    linarith
+  · intro h
+    have : d * R / e ≤ R - d * (R + L₀) - θ := by
+      rw [div_le_iff₀ he]; linarith
+    linarith
+
 /-! ## Surplus units do not prevent homelessness -/
 
 open Finset

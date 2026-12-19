@@ -1,57 +1,75 @@
 module
 
-public import Mathlib
+public import MathsPages.Homelessness.Flows
 
 /-!
-# Inflow, rehousing and deaths on the street
+# Deaths in the street
 
-People lose their housing at a rate `b` (people per unit of time). Each person
-on the street is rehoused at rate `r` and dies at rate `p`. With `m` the number
-of people on the street, a steady state balances inflow and outflow:
-`b = (r + p) * m`. Deaths per unit of time are then `D = p * m`.
+Households lose their home at rate `b`; people in the street are rehoused at rate `r`
+and die at rate `p`. When the flows balance, a share `streetShare b r p` of households
+is in the street, and deaths per household and per unit of time are `p` times that
+share.
 -/
 
 @[expose] public section
 
 namespace Homelessness
 
-/-- Steady-state deaths per unit of time: `D = p * b / (r + p)`. -/
-noncomputable def deaths (b r p : ℝ) : ℝ := p * b / (r + p)
+/-- Deaths in the street, per household and per unit of time. -/
+noncomputable def deaths (b r p : ℝ) : ℝ := p * streetShare b r p
 
-theorem deaths_of_steady {b r p m : ℝ} (hrp : 0 < r + p) (hss : b = (r + p) * m) :
-    p * m = deaths b r p := by
-  unfold deaths
-  rw [hss]
-  field_simp
+variable {b r p : ℝ}
 
-/-- Deaths are positive exactly when people lose their housing (`b > 0`) and
-the street kills (`p > 0`). -/
-theorem deaths_pos_iff {b r p : ℝ} (hb : 0 ≤ b) (hp : 0 ≤ p) (hrp : 0 < r + p) :
+/-- Deaths are positive exactly when people lose their home (`b > 0`) and the street
+kills (`p > 0`). -/
+theorem deaths_pos_iff (hb : 0 ≤ b) (hr : 0 ≤ r) (hp : 0 ≤ p) (hrp : 0 < r + p) :
     0 < deaths b r p ↔ 0 < b ∧ 0 < p := by
   unfold deaths
-  rw [div_pos_iff_of_pos_right hrp]
   constructor
   · intro h
-    refine ⟨lt_of_le_of_ne hb ?_, lt_of_le_of_ne hp ?_⟩ <;> rintro rfl <;> simp at h
+    have hm := streetShare_nonneg hb hr hp
+    refine ⟨(streetShare_pos_iff hb hrp).mp ?_, ?_⟩
+    · rcases eq_or_lt_of_le hm with h0 | h0
+      · rw [← h0] at h; simp at h
+      · exact h0
+    · rcases eq_or_lt_of_le hp with h0 | h0
+      · rw [← h0] at h; simp at h
+      · exact h0
   · rintro ⟨hb', hp'⟩
-    positivity
+    exact mul_pos hp' ((streetShare_pos_iff hb hrp).mpr hb')
 
 /-- Rehousing faster always lowers deaths. -/
-theorem deaths_antitone_r {b r r' p : ℝ} (hb : 0 ≤ b) (hp : 0 ≤ p)
-    (hrp : 0 < r + p) (hrr : r ≤ r') :
-    deaths b r' p ≤ deaths b r p := by
-  unfold deaths
-  exact div_le_div_of_nonneg_left (by positivity) hrp (by linarith)
+theorem deaths_antitone_r (hb : 0 ≤ b) (hp : 0 ≤ p) (hrp : 0 < r + p) {r' : ℝ} (hrr : r ≤ r') :
+    deaths b r' p ≤ deaths b r p :=
+  mul_le_mul_of_nonneg_left (streetShare_anti_r hb hrp hrr) hp
 
-/-- With `b > 0` and `p > 0` deaths never vanish, but rehousing fast enough
-makes them as small as we like. -/
-theorem deaths_small {b p : ℝ} (hb : 0 ≤ b) (hp : 0 < p) {ε : ℝ} (hε : 0 < ε) :
+/-- Rehousing fast enough makes deaths as small as we like. -/
+theorem deaths_small (hb : 0 ≤ b) (hp : 0 ≤ p) {ε : ℝ} (hε : 0 < ε) :
     ∃ r, 0 ≤ r ∧ deaths b r p < ε := by
-  refine ⟨p * b / ε, by positivity, ?_⟩
+  obtain ⟨r, hr, h⟩ := streetShare_small hb hp (show 0 < ε / (p + 1) by positivity)
+  refine ⟨r, hr, ?_⟩
   unfold deaths
-  rw [div_lt_iff₀ (by positivity)]
-  have : p * b ≤ ε * (p * b / ε) := by field_simp; rfl
-  nlinarith
+  calc p * streetShare b r p ≤ p * (ε / (p + 1)) := mul_le_mul_of_nonneg_left h.le hp
+    _ < ε := by
+      rw [mul_div_assoc', div_lt_iff₀ (by linarith)]
+      nlinarith
+
+/-- **Care raises the count.** Lowering the death rate from `p'` to `p` leaves more people
+in the street. -/
+theorem care_raises_count (hb : 0 ≤ b) (hrp : 0 < r + p) {p' : ℝ} (hpp : p ≤ p') :
+    streetShare b r p' ≤ streetShare b r p :=
+  streetShare_anti_p hb hrp hpp
+
+/-- **Care lowers deaths.** Lowering the death rate from `p'` to `p` lowers deaths. -/
+theorem care_lowers_deaths (hb : 0 ≤ b) (hr : 0 ≤ r) (hp : 0 ≤ p) {p' : ℝ} (hpp : p ≤ p') :
+    deaths b r p ≤ deaths b r p' := by
+  unfold deaths streetShare
+  rcases eq_or_lt_of_le (show 0 ≤ b + r by positivity) with h | h
+  · have hb0 : b = 0 := by linarith
+    subst hb0
+    simp
+  · rw [mul_div_assoc', mul_div_assoc', div_le_div_iff₀ (by linarith) (by linarith)]
+    nlinarith [mul_nonneg (mul_nonneg hb h.le) (sub_nonneg.mpr hpp)]
 
 end Homelessness
 
