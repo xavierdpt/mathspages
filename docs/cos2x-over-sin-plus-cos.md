@@ -6,7 +6,7 @@ $$
 \int \frac{\cos 2x}{\sin x + \cos x} \, dx
 $$
 
-and to justify every identity used along the way. Unlike [the integral of $\tan^5 x \sec^3 x$](tan5-sec3.md), there is no substitution here: the whole difficulty is to rewrite the fraction until it simplifies. Once the right identity is found, the integral is immediate.
+and to show where every identity is used and why. Unlike [the integral of $\tan^5 x \sec^3 x$](tan5-sec3.md), there is no substitution here: the whole difficulty is to rewrite the fraction until it simplifies. Once the right identity is found, the integral is immediate.
 
 The answer is
 
@@ -16,101 +16,31 @@ $$
 
 on any interval where $\sin x + \cos x \neq 0$.
 
-## The toolbox
+## What we use
 
-Three facts are needed. Each one is stated, then proved from more basic facts. We take for granted that $\sin' = \cos$, $\cos' = -\sin$, $\sin 0 = 0$, $\cos 0 = 1$, and the identity $\sin^2 x + \cos^2 x = 1$, which is proved on [the previous page](tan5-sec3.md#2-the-pythagorean-identity-in-its-tangent-form).
+Every fact below is proved on a [foundations](foundations/trigonometry.md) page, linked next to it.
 
-### 1. The addition formulas
+**The double-angle formula for $\cos$**, in its three forms. ([Proof](foundations/trigonometry.md#double-angle).)
 
-!!! abstract "Identity"
+\begin{equation}
+\cos 2x = \cos^2 x - \sin^2 x = 2\cos^2 x - 1 = 1 - 2\sin^2 x. \label{eq:double}
+\end{equation}
 
-    For all real $a$ and $b$,
+The three forms are equally true. Which one to use depends on what we want to do with it: the last two are the ones used to lower a power, the first one is the only one that **factors**, as we will see.
 
-    \begin{equation}
-    \begin{aligned}
-    \cos(a + b) &= \cos a \cos b - \sin a \sin b, \\
-    \sin(a + b) &= \sin a \cos b + \cos a \sin b.
-    \end{aligned}
-    \label{eq:add}
-    \end{equation}
+**The difference of two squares.** ([Proof](foundations/algebra.md#difference-of-squares).)
 
-??? note "Proof"
+\begin{equation}
+A^2 - B^2 = (A - B)(A + B). \label{eq:squares}
+\end{equation}
 
-    Fix $b$, and measure how far each formula is from being true:
+**Sine plus cosine.** ([Proof](foundations/trigonometry.md#sin-plus-cos).)
 
-    $$
-    f(a) = \cos(a+b) - \cos a \cos b + \sin a \sin b, \qquad
-    g(a) = \sin(a+b) - \sin a \cos b - \cos a \sin b.
-    $$
+\begin{equation}
+\sin x + \cos x = \sqrt{2}\, \sin\left(x + \frac{\pi}{4}\right), \label{eq:shift}
+\end{equation}
 
-    We want to show that $f$ and $g$ are zero. Differentiating with respect to $a$ ($b$ is a constant):
-
-    $$
-    \begin{aligned}
-    f'(a) &= -\sin(a+b) + \sin a \cos b + \cos a \sin b = -g(a), \\
-    g'(a) &= \cos(a+b) - \cos a \cos b + \sin a \sin b = f(a).
-    \end{aligned}
-    $$
-
-    Now look at $f^2 + g^2$, which is zero exactly when both $f$ and $g$ are:
-
-    $$
-    \bigl(f^2 + g^2\bigr)' = 2 f f' + 2 g g' = -2 f g + 2 g f = 0.
-    $$
-
-    So $f^2 + g^2$ is constant. At $a = 0$, $f(0) = \cos b - \cos b = 0$ and $g(0) = \sin b - \sin b = 0$, so the constant is $0$. Hence $f = g = 0$ everywhere. $\blacksquare$
-
-    There is also a geometric proof, by computing in two ways the distance between the points of the unit circle at angles $a + b$ and $0$, and at angles $a$ and $-b$. The proof above has the advantage of using nothing but derivatives.
-
-### 2. The double-angle formula for $\cos$, and its three forms
-
-!!! abstract "Identity"
-
-    \begin{equation}
-    \cos 2x = \cos^2 x - \sin^2 x. \label{eq:double}
-    \end{equation}
-
-??? note "Proof"
-
-    Take $a = b = x$ in the first line of $\eqref{eq:add}$:
-
-    $$
-    \cos(x + x) = \cos x \cos x - \sin x \sin x = \cos^2 x - \sin^2 x. \qquad \blacksquare
-    $$
-
-Using $\sin^2 x + \cos^2 x = 1$ to replace one of the two squares, the same quantity can be written in two other ways:
-
-$$
-\cos 2x = \cos^2 x - \sin^2 x = 2\cos^2 x - 1 = 1 - 2\sin^2 x.
-$$
-
-The three forms are equally true. Which one to use depends on what we want to do with it: the last two are the ones used to lower a power ($\cos^2 x = \frac{1 + \cos 2x}{2}$), the first one is the only one that **factors**, as we will see.
-
-We will also need the double-angle formula for $\sin$, in the cross-check at the end:
-
-$$
-\sin 2x = 2 \sin x \cos x,
-$$
-
-which is the second line of $\eqref{eq:add}$ with $a = b = x$.
-
-### 3. The difference of two squares
-
-!!! abstract "Identity"
-
-    \begin{equation}
-    A^2 - B^2 = (A - B)(A + B). \label{eq:squares}
-    \end{equation}
-
-??? note "Proof"
-
-    Expand the right-hand side:
-
-    $$
-    (A - B)(A + B) = A^2 + AB - BA - B^2 = A^2 - B^2,
-    $$
-
-    since $AB = BA$. $\blacksquare$
+which is zero exactly when $x = -\frac{\pi}{4} + k\pi$, $k \in \Z$. We need it to know where the result holds, and for the cross-check at the end.
 
 ## Finding the simplification
 
@@ -148,7 +78,7 @@ $$
 \frac{\cos 2x}{\sin x + \cos x} = \cos x - \sin x.
 $$
 
-**Step 4: integrate.** Since $\sin' = \cos$ and $\cos' = -\sin$, an antiderivative of $\cos x$ is $\sin x$ and an antiderivative of $-\sin x$ is $\cos x$:
+**Step 4: integrate.** Since $\sin' = \cos$ and $\cos' = -\sin$ ([derivatives](foundations/derivatives.md#starting-point)), an antiderivative of $\cos x$ is $\sin x$ and an antiderivative of $-\sin x$ is $\cos x$:
 
 $$
 \int \frac{\cos 2x}{\sin x + \cos x} \, dx = \int (\cos x - \sin x) \, dx = \sin x + \cos x + C.
@@ -156,19 +86,15 @@ $$
 
 ## Where the result holds
 
-The cancellation in step 3 is only allowed where $\sin x + \cos x \neq 0$. To see where that is, use the addition formula $\eqref{eq:add}$ with $a = x$ and $b = \frac{\pi}{4}$, where $\cos \frac{\pi}{4} = \sin \frac{\pi}{4} = \frac{\sqrt{2}}{2}$:
-
-\begin{equation}
-\sqrt{2} \, \sin\left(x + \frac{\pi}{4}\right) = \sqrt{2} \left(\sin x \cdot \frac{\sqrt{2}}{2} + \cos x \cdot \frac{\sqrt{2}}{2}\right) = \sin x + \cos x. \label{eq:shift}
-\end{equation}
-
-So $\sin x + \cos x = 0$ exactly when $x + \frac{\pi}{4}$ is a multiple of $\pi$, that is for
+The cancellation in step 3 is only allowed where $\sin x + \cos x \neq 0$. By $\eqref{eq:shift}$, this excludes exactly the points
 
 $$
-x = -\frac{\pi}{4} + k\pi, \qquad k \in \Z.
+x = -\frac{\pi}{4} + k\pi, \qquad k \in \Z,
 $$
 
-At these points the integrand is not defined, since its denominator is zero. The numerator $\cos 2x$ is zero there as well, and the function $\cos x - \sin x$ fills these holes continuously: the singularities are only apparent. Still, strictly speaking, the formula holds on each interval $\left(-\frac{\pi}{4} + k\pi, \frac{3\pi}{4} + k\pi\right)$, and the constant $C$ may be chosen separately on each of them.
+for instance $x = \frac{3\pi}{4}$, where $\sin x = \frac{\sqrt{2}}{2}$ and $\cos x = -\frac{\sqrt{2}}{2}$.
+
+At these points the integrand is not defined, since its denominator is zero. The numerator $\cos 2x$ is zero there as well, and the function $\cos x - \sin x$ fills these holes continuously: the singularities are only apparent. Still, strictly speaking, the formula holds on each interval $\left(-\frac{\pi}{4} + k\pi, \frac{3\pi}{4} + k\pi\right)$, and the constant $C$ may be chosen [separately on each of them](foundations/antiderivatives.md#constant).
 
 ## Checking the result
 
@@ -182,13 +108,13 @@ The same identities appear in reverse order: multiplying by $1$ in the form $\fr
 
 ### By another route
 
-The identity $\eqref{eq:shift}$ suggests writing everything in terms of $y = x + \frac{\pi}{4}$. Then $2x = 2y - \frac{\pi}{2}$, and by $\eqref{eq:add}$ with $\cos \frac{\pi}{2} = 0$, $\sin \frac{\pi}{2} = 1$:
+The identity $\eqref{eq:shift}$ suggests writing everything in terms of $y = x + \frac{\pi}{4}$. Then $2y = 2x + \frac{\pi}{2}$, and by the [addition formula](foundations/trigonometry.md#addition) for $\sin$, with $\cos \frac{\pi}{2} = 0$ and $\sin \frac{\pi}{2} = 1$:
 
 $$
-\cos 2x = \cos\left(2y - \frac{\pi}{2}\right) = \cos 2y \cdot 0 + \sin 2y \cdot 1 = \sin 2y = 2 \sin y \cos y,
+\sin 2y = \sin\left(2x + \frac{\pi}{2}\right) = \sin 2x \cdot 0 + \cos 2x \cdot 1 = \cos 2x.
 $$
 
-using the double-angle formula for $\sin$ at the end. The integrand becomes
+With the [double-angle formula](foundations/trigonometry.md#double-angle) for $\sin$, $\cos 2x = \sin 2y = 2 \sin y \cos y$. The integrand becomes
 
 $$
 \frac{\cos 2x}{\sin x + \cos x} = \frac{2 \sin y \cos y}{\sqrt{2} \sin y} = \sqrt{2} \cos y,
@@ -204,7 +130,7 @@ by $\eqref{eq:shift}$ again. Same result, same cancellation, seen in a rotated v
 
 ### Numerically
 
-On $[0, \frac{\pi}{4}]$, where $\sin x + \cos x$ goes from $1$ to $\sqrt{2}$:
+On $[0, \frac{\pi}{4}]$, where $\sin x + \cos x$ goes from $1$ to $\sqrt{2}$, the [fundamental theorem of calculus](foundations/antiderivatives.md#starting-point) gives
 
 $$
 \int_0^{\pi/4} \frac{\cos 2x}{\sin x + \cos x} \, dx = \sqrt{2} - 1 \approx 0.414214,

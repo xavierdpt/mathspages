@@ -4,6 +4,16 @@ Mathematical notes written in Markdown, with formulas rendered by MathJax.
 
 See [Writing maths](writing-maths.md) for examples of the syntax.
 
+## Foundations
+
+Facts that the other pages use without proving them. Each page starts with what it admits, and proves everything else.
+
+- [Algebraic identities](foundations/algebra.md): square of a sum, difference of two squares.
+- [Trigonometric identities](foundations/trigonometry.md): Pythagorean identity, addition and double-angle formulas, $\sin x + \cos x$.
+- [Derivatives](foundations/derivatives.md): general rules, derivatives of $\tan$ and $\sec$.
+- [Antiderivatives](foundations/antiderivatives.md): the constant, power rule, substitution.
+- [Linear differential equations](foundations/differential-equations.md): existence and uniqueness.
+
 ## Differential equations
 
 - [The Wronskian, and how to find it](wronskian.md): how one could discover the Wronskian and the variation of parameters, then how to prove and use them.

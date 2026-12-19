@@ -16,7 +16,7 @@ and it comes with a recipe for solving $y'' + p\,y' + q\,y = f$: replace the con
 
 This page starts with the finding. It is not a historical account: it is a path that someone who knows neither the Wronskian nor the recipe could follow, where each step answers a question raised by the previous one.
 
-Throughout, $p$, $q$, $f$ are continuous on an interval $I$, and we take one fact for granted: for any $x_0 \in I$, the equation has exactly one solution on $I$ with given values of $y(x_0)$ and $y'(x_0)$.
+Throughout, $p$, $q$, $f$ are continuous on an interval $I$, and we use one fact without proving it: for any $x_0 \in I$, the equation has exactly one solution on $I$ with given values of $y(x_0)$ and $y'(x_0)$ (see [existence and uniqueness](foundations/differential-equations.md#existence-uniqueness)).
 
 ## Finding it
 
@@ -204,7 +204,7 @@ Once the result is found, the proof can be short, and it can forget how we got t
 
 ??? note "Proof"
 
-    **1.** We have $W' = y_1 y_2'' - y_2 y_1'' = -p\,W$. Therefore $W \exp\left(\int_{x_0}^{x} p\right)$ has a zero derivative, so it is constant, equal to $W(x_0)$.
+    **1.** We have $W' = y_1 y_2'' - y_2 y_1'' = -p\,W$. Therefore $W \exp\left(\int_{x_0}^{x} p\right)$ has a zero derivative, so it is [constant](foundations/derivatives.md#zero-derivative), equal to $W(x_0)$.
 
     **2.** If $y_1, y_2$ are linearly dependent, one is a multiple of the other, and $W = 0$.
 

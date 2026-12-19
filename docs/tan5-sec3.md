@@ -6,7 +6,7 @@ $$
 \int \tan^5 x \, \sec^3 x \, dx
 $$
 
-and, above all, to justify every identity used along the way. The computation itself takes four lines; the point is to see where each line comes from, so that the same method can be used on any integral of the form $\int \tan^m x \sec^n x \, dx$.
+and, above all, to show where every identity is used and why. The computation itself takes four lines; the point is to see where each line comes from, so that the same method can be used on any integral of the form $\int \tan^m x \sec^n x \, dx$.
 
 The answer is
 
@@ -16,135 +16,37 @@ $$
 
 on any interval where $\cos x \neq 0$.
 
-## The toolbox
+## What we use
 
-Five facts are needed. Each one is stated, then proved from more basic facts.
+Every fact below is proved on a [foundations](foundations/trigonometry.md) page, linked next to it. Here we only state each fact and explain the role it plays in this computation.
 
-### 1. Definitions
+**Definitions.** $\tan x = \dfrac{\sin x}{\cos x}$ and $\sec x = \dfrac{1}{\cos x}$, both defined exactly where $\cos x \neq 0$. ([Definition](foundations/trigonometry.md#tan-sec).) This is why the result only holds on an interval avoiding the points $\frac{\pi}{2} + k\pi$.
 
-$$
-\tan x = \frac{\sin x}{\cos x}, \qquad \sec x = \frac{1}{\cos x}.
-$$
-
-Both are defined exactly where $\cos x \neq 0$, that is for $x \neq \frac{\pi}{2} + k\pi$, $k \in \Z$. This is why the result only holds on an interval avoiding these points: the integrand is not even defined there.
-
-### 2. The Pythagorean identity, in its "tangent" form
-
-!!! abstract "Identity"
-
-    \begin{equation}
-    \tan^2 x = \sec^2 x - 1. \label{eq:pyth}
-    \end{equation}
-
-It comes from the basic identity
+**The tangent form of the Pythagorean identity.** ([Proof](foundations/trigonometry.md#tan-squared).)
 
 \begin{equation}
-\sin^2 x + \cos^2 x = 1. \label{eq:sincos}
+\tan^2 x = \sec^2 x - 1. \label{eq:pyth}
 \end{equation}
 
-??? note "Why $\sin^2 x + \cos^2 x = 1$"
+It lets us **trade an even power of $\tan$ for a polynomial in $\sec$**: $\tan^4 x = (\sec^2 x - 1)^2$. Only even powers can be traded this way; an odd power would require a square root.
 
-    By definition, $(\cos x, \sin x)$ is the point of the unit circle at angle $x$ from the positive horizontal axis. The unit circle is the set of points at distance $1$ from the origin, and by Pythagoras' theorem the square of the distance from $(a, b)$ to the origin is $a^2 + b^2$. So $\cos^2 x + \sin^2 x = 1$. $\blacksquare$
+**The derivative of $\sec$.** ([Proof](foundations/derivatives.md#sec).)
 
-    One can also prove it without geometry: the derivative of $\sin^2 x + \cos^2 x$ is $2 \sin x \cos x - 2 \cos x \sin x = 0$, so the expression is constant, and at $x = 0$ it equals $0 + 1 = 1$.
+\begin{equation}
+\frac{d}{dx} \sec x = \sec x \tan x. \label{eq:dsec}
+\end{equation}
 
-Now divide $\eqref{eq:sincos}$ by $\cos^2 x$, which is allowed since $\cos x \neq 0$:
+Whenever the integrand contains the product $\sec x \tan x \, dx$, the substitution $u = \sec x$ absorbs it entirely. For comparison, $\frac{d}{dx} \tan x = \sec^2 x$ ([proof](foundations/derivatives.md#tan)), so $u = \tan x$ absorbs a factor $\sec^2 x \, dx$.
 
-$$
-\frac{\sin^2 x}{\cos^2 x} + \frac{\cos^2 x}{\cos^2 x} = \frac{1}{\cos^2 x},
-\qquad\text{that is}\qquad
-\tan^2 x + 1 = \sec^2 x.
-$$
+**Substitution.** ([Proof](foundations/antiderivatives.md#substitution).) If $u = g(x)$,
 
-Subtracting $1$ from both sides gives $\eqref{eq:pyth}$. $\blacksquare$
+\begin{equation}
+\int P\bigl(g(x)\bigr)\, g'(x) \, dx = \int P(u) \, du, \qquad\text{evaluated at } u = g(x). \label{eq:subst}
+\end{equation}
 
-The role of this identity in what follows: it lets us **trade an even power of $\tan$ for a polynomial in $\sec$**. For instance
+It only works if **every** $x$ in the integrand disappears. Choosing the substitution means making sure of that.
 
-$$
-\tan^4 x = (\tan^2 x)^2 = (\sec^2 x - 1)^2.
-$$
-
-Only *even* powers can be traded this way. An odd power such as $\tan x$ would require a square root: $\tan x = \pm\sqrt{\sec^2 x - 1}$, which is not something we want inside an integral.
-
-### 3. The derivative of $\sec$
-
-!!! abstract "Identity"
-
-    \begin{equation}
-    \frac{d}{dx} \sec x = \sec x \tan x. \label{eq:dsec}
-    \end{equation}
-
-??? note "Proof"
-
-    Write $\sec x = (\cos x)^{-1}$ and use the chain rule, with $\frac{d}{dx}\cos x = -\sin x$:
-
-    $$
-    \frac{d}{dx} (\cos x)^{-1} = -(\cos x)^{-2} \cdot (-\sin x) = \frac{\sin x}{\cos^2 x}.
-    $$
-
-    Then split the fraction into a product:
-
-    $$
-    \frac{\sin x}{\cos^2 x} = \frac{1}{\cos x} \cdot \frac{\sin x}{\cos x} = \sec x \tan x. \qquad \blacksquare
-    $$
-
-    The two minus signs cancel: one from the power $-1$, one from the derivative of $\cos$.
-
-The role of this identity: whenever the integrand contains the product $\sec x \tan x \, dx$, the substitution $u = \sec x$ absorbs it entirely, since $du = \sec x \tan x \, dx$.
-
-For comparison, we will also mention the derivative of $\tan$:
-
-$$
-\frac{d}{dx} \tan x = \sec^2 x.
-$$
-
-??? note "Proof"
-
-    By the quotient rule,
-
-    $$
-    \frac{d}{dx} \frac{\sin x}{\cos x} = \frac{\cos x \cdot \cos x - \sin x \cdot (-\sin x)}{\cos^2 x} = \frac{\cos^2 x + \sin^2 x}{\cos^2 x} = \frac{1}{\cos^2 x} = \sec^2 x,
-    $$
-
-    where the numerator was simplified with $\eqref{eq:sincos}$. $\blacksquare$
-
-### 4. Substitution
-
-!!! abstract "Rule"
-
-    If $u = g(x)$ with $g$ differentiable, then
-
-    \begin{equation}
-    \int P\bigl(g(x)\bigr)\, g'(x) \, dx = \int P(u) \, du, \qquad\text{evaluated at } u = g(x). \label{eq:subst}
-    \end{equation}
-
-??? note "Why"
-
-    This is the chain rule read backwards. Let $Q$ be an antiderivative of $P$, so $Q' = P$. By the chain rule,
-
-    $$
-    \frac{d}{dx} Q\bigl(g(x)\bigr) = Q'\bigl(g(x)\bigr)\, g'(x) = P\bigl(g(x)\bigr)\, g'(x).
-    $$
-
-    So $Q(g(x))$ is an antiderivative of the left-hand side, and $Q(u)$ is an antiderivative of $P(u)$: they agree once $u = g(x)$. $\blacksquare$
-
-In practice, one writes $du = g'(x)\,dx$ and replaces. The rule only works if **every** $x$ in the integrand disappears: what remains must be a function of $u$ alone, times $g'(x)\,dx$.
-
-### 5. Two pieces of algebra
-
-The square of a difference:
-
-$$
-(a - b)^2 = a^2 - 2ab + b^2, \qquad\text{so}\qquad (u^2 - 1)^2 = u^4 - 2u^2 + 1.
-$$
-
-The power rule for integrals, for $n \neq -1$:
-
-$$
-\int u^n \, du = \frac{u^{n+1}}{n+1} + C,
-$$
-
-which holds because $\frac{d}{du} \frac{u^{n+1}}{n+1} = \frac{(n+1)\,u^n}{n+1} = u^n$.
+**Algebra and the power rule.** The square of a difference, $(u^2 - 1)^2 = u^4 - 2u^2 + 1$ ([proof](foundations/algebra.md#square-of-sum)), and, for $n \neq -1$, $\int u^n \, du = \frac{u^{n+1}}{n+1} + C$ ([proof](foundations/antiderivatives.md#power-rule)), used term by term ([linearity](foundations/antiderivatives.md#linearity)).
 
 ## Choosing the substitution
 
@@ -235,7 +137,7 @@ $$
 
 ### By differentiation
 
-Let $F(x) = \dfrac{\sec^7 x}{7} - \dfrac{2\sec^5 x}{5} + \dfrac{\sec^3 x}{3}$. By the chain rule and $\eqref{eq:dsec}$, $\dfrac{d}{dx} \sec^k x = k \sec^{k-1} x \cdot \sec x \tan x = k \sec^k x \tan x$. Hence
+Let $F(x) = \dfrac{\sec^7 x}{7} - \dfrac{2\sec^5 x}{5} + \dfrac{\sec^3 x}{3}$. Since $\dfrac{d}{dx} \sec^k x = k \sec^k x \tan x$ ([proof](foundations/derivatives.md#sec-power)), Hence
 
 $$
 \begin{aligned}
@@ -257,7 +159,7 @@ $$
 \tan^5 x \sec^3 x = \frac{\sin^5 x}{\cos^5 x} \cdot \frac{1}{\cos^3 x} = \frac{\sin^5 x}{\cos^8 x}.
 $$
 
-The power of $\sin$ is odd, so set aside one $\sin x$ and convert $\sin^4 x = (1 - \cos^2 x)^2$ using $\eqref{eq:sincos}$. With $v = \cos x$, $dv = -\sin x \, dx$:
+The power of $\sin$ is odd, so set aside one $\sin x$ and convert $\sin^4 x = (1 - \cos^2 x)^2$ using the [Pythagorean identity](foundations/trigonometry.md#pythagorean). With $v = \cos x$, $dv = -\sin x \, dx$:
 
 $$
 \int \frac{\sin^4 x}{\cos^8 x} \sin x \, dx = -\int \frac{(1 - v^2)^2}{v^8} \, dv = -\int \left(v^{-8} - 2v^{-6} + v^{-4}\right) dv.
@@ -273,7 +175,7 @@ and since $v^{-k} = \sec^k x$, this is the same result. It is no coincidence: th
 
 ### Numerically
 
-On $[0, \frac{\pi}{4}]$, where $\sec 0 = 1$ and $\sec \frac{\pi}{4} = \sqrt{2}$:
+On $[0, \frac{\pi}{4}]$, where $\sec 0 = 1$ and $\sec \frac{\pi}{4} = \sqrt{2}$ ([values at $\frac{\pi}{4}$](foundations/trigonometry.md#pi-over-4)), the [fundamental theorem of calculus](foundations/antiderivatives.md#starting-point) gives
 
 $$
 \int_0^{\pi/4} \tan^5 x \sec^3 x \, dx = F\!\left(\tfrac{\pi}{4}\right) - F(0) = \frac{22\sqrt{2}}{105} - \frac{8}{105} = \frac{22\sqrt{2} - 8}{105} \approx 0.220121,
