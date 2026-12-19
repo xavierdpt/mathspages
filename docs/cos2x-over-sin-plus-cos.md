@@ -1,3 +1,7 @@
+---
+title: The integral of cos 2x / (sin x + cos x)
+---
+
 # The integral of $\dfrac{\cos 2x}{\sin x + \cos x}$
 
 The goal of this page is to compute

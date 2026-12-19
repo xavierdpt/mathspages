@@ -1,3 +1,7 @@
+---
+title: The integral of tan⁵ x sec³ x
+---
+
 # The integral of $\tan^5 x \sec^3 x$
 
 The goal of this page is to compute

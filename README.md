@@ -7,6 +7,18 @@ Maths notes in Markdown, published at <https://xavierdpt.github.io/mathspages/>.
 Create a `.md` file in `docs/` (use folders to group pages) and push to `main`.
 The menu updates itself and the site is republished automatically.
 
+The menu and the browser tab show the page's first heading as plain text, so
+maths in it would appear as raw TeX. If the first heading contains maths, give
+the page a plain-text title at the very top (Unicode is fine):
+
+```markdown
+---
+title: The integral of tan⁵ x sec³ x
+---
+
+# The integral of $\tan^5 x \sec^3 x$
+```
+
 Formulas use `$...$` inline and `$$...$$` for display. See
 [docs/writing-maths.md](docs/writing-maths.md) for examples.
 
