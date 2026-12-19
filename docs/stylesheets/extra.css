@@ -3,3 +3,8 @@ mjx-container a,
 mjx-container a * {
   color: var(--md-typeset-a-color) !important;
 }
+
+/* Wide formulas may scroll sideways, but tall ones should not get a vertical scrollbar. */
+.md-typeset div.arithmatex {
+  overflow-y: hidden;
+}
